@@ -24,13 +24,11 @@ fetches it on a schedule (kindle-dash style). Landscape layout:
 3. Optional tokens, each in its own git-ignored file:
    - `waqi_token.txt`: free token from https://aqicn.org/data-platform/token
    - `datagov_key.txt`: your data.gov.in key (a public demo key is used otherwise)
-4. Optional quotes from Goodreads: `python3 fetch_goodreads_quotes.py` writes
-   `goodreads_quotes.json` (not included in this repo).
-5. Render: `python3 make_status_minimal.py [out.png]` (default: `kindle_auto/status.png`)
-6. Serve it: `python3 kindle_server.py` (port 8000; also records the Kindle's battery
+4. Render: `python3 make_status_minimal.py [out.png]` (default: `kindle_auto/status.png`)
+5. Serve it: `python3 kindle_server.py` (port 8000; also records the Kindle's battery
    from `status.png?batt=NN&chg=0|1`). `deploy/pyserver-override.conf` is a systemd
    drop-in example; replace `YOUR_USER`.
-7. Cron the render, e.g. `*/10 * * * * cd ~/python_codes && python3 make_status_minimal.py`
+6. Cron the render, e.g. `*/10 * * * * cd ~/python_codes && python3 make_status_minimal.py`
 
 ## Kindle side
 
