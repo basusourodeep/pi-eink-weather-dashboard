@@ -1,5 +1,9 @@
 # Kindle dashboard (Raspberry Pi renderer)
 
+![Dashboard on the e-reader](docs/screenshot.png)
+
+*Sample render with the default location (New Delhi); indoor temperature and battery are sample values.*
+
 A Raspberry Pi renders a grayscale `status.png` for a jailbroken Kindle that
 fetches it on a schedule (kindle-dash style). Landscape layout:
 
@@ -33,3 +37,8 @@ Read in one-shot mode with 8x averaging; the cell shows `--` without a sensor.
 ## License
 
 MIT (see `LICENSE`). Weather Icons font: SIL OFL 1.1 (see `fonts/OFL.txt`).
+
+---
+
+*Not affiliated with or endorsed by Amazon or Texas Instruments. Kindle is a trademark of
+Amazon.com, Inc.; TMP117 is a product of Texas Instruments.*
