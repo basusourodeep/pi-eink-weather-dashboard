@@ -1,7 +1,7 @@
 """Minimal, read-from-across-the-room Kindle dashboard (horizontal split).
 
 Top:    weather - now, today's range, rain, AQI, wind + pressure, indoor (TMP117), moon, next hours.
-Bottom: a quote (classic_quotes.json + goodreads_quotes.json), new every QUOTE_ROTATE_MIN minutes.
+Bottom: a quote (classic_quotes.json + optional extra_quotes.json), new every QUOTE_ROTATE_MIN minutes.
 Footer: place name (left), refresh time (right).
 
 Reuses the data fetchers and icons from make_status.py (left unchanged).
@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BATTERY_FILE = os.path.join(HERE, "kindle_battery.json")   # written by kindle_server.py
 BATTERY_MAX_AGE_H = 3                                       # older reports are not shown
 BATTERY_LOW = 15
-QUOTES_FILES = [os.path.join(HERE, f) for f in ("classic_quotes.json", "goodreads_quotes.json")]
+QUOTES_FILES = [os.path.join(HERE, f) for f in ("classic_quotes.json", "extra_quotes.json")]
 WAQI_TOKEN_FILE = os.path.join(HERE, "waqi_token.txt")   # free token from aqicn.org/data-platform/token
 AQI_MAX_AGE_H = 6      # ignore station readings older than this
 # Official CPCB feed on India's open data portal (hourly). Own key: datagov_key.txt or DATAGOV_KEY.
