@@ -1,0 +1,18 @@
+# Track only the Kindle dashboard files; everything else in this folder is ignored.
+*
+!.gitignore
+!make_status.py
+!make_status_minimal.py
+!classic_quotes.json
+!check_status_age.sh
+!fonts/
+!fonts/weathericons-regular-webfont.ttf
+!kindle_server.py
+!deploy/
+!deploy/pyserver-override.conf
+!fetch_goodreads_quotes.py
+!local_config.example.json
+# local_config.json (exact location) is ignored on purpose: never commit it
+!LICENSE
+!README.md
+!fonts/OFL.txt

@@ -1,0 +1,35 @@
+# Kindle dashboard (Raspberry Pi renderer)
+
+A Raspberry Pi renders a grayscale `status.png` for a jailbroken Kindle that
+fetches it on a schedule (kindle-dash style). Landscape layout:
+
+- **Weather** (Open-Meteo): now, today's range, next hours, tomorrow, feels like, UV / dew point
+- **Air quality**: India's official CPCB feed (data.gov.in), then WAQI, then the Open-Meteo model
+- **Wind, pressure trend, moon phase**
+- **Indoor temperature** from a TI TMP117 on the Pi's I2C header (optional)
+- **A rotating quote**, and the Kindle's battery level in the footer
+
+## Setup
+
+1. Python 3 with Pillow: `pip install pillow`
+2. Copy `local_config.example.json` to `local_config.json` and set your place,
+   coordinates, timezone and CPCB city. This file is git-ignored.
+3. Optional tokens, each in its own git-ignored file:
+   - `waqi_token.txt`: free token from https://aqicn.org/data-platform/token
+   - `datagov_key.txt`: your data.gov.in key (a public demo key is used otherwise)
+4. Optional quotes from Goodreads: `python3 fetch_goodreads_quotes.py` writes
+   `goodreads_quotes.json` (not included in this repo).
+5. Render: `python3 make_status_minimal.py [out.png]` (default: `kindle_auto/status.png`)
+6. Serve it: `python3 kindle_server.py` (port 8000; also records the Kindle's battery
+   from `status.png?batt=NN&chg=0|1`). `deploy/pyserver-override.conf` is a systemd
+   drop-in example; replace `YOUR_USER`.
+7. Cron the render, e.g. `*/10 * * * * cd ~/python_codes && python3 make_status_minimal.py`
+
+## Indoor sensor (TMP117)
+
+V+ to pin 1 (3.3 V), SDA to pin 3, SCL to pin 5, GND to pin 9; address 0x48.
+Read in one-shot mode with 8x averaging; the cell shows `--` without a sensor.
+
+## License
+
+MIT (see `LICENSE`). Weather Icons font: SIL OFL 1.1 (see `fonts/OFL.txt`).
