@@ -10,7 +10,6 @@
 !kindle_server.py
 !deploy/
 !deploy/pyserver-override.conf
-!fetch_goodreads_quotes.py
 !local_config.example.json
 # local_config.json (exact location) is ignored on purpose: never commit it
 !LICENSE
