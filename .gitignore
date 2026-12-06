@@ -18,3 +18,8 @@
 !fonts/OFL.txt
 !docs/
 !docs/screenshot.png
+!kindle/
+!kindle/*.sh
+!kindle/local/
+!kindle/local/*.sh
+!kindle/LICENSE-kindle-dash

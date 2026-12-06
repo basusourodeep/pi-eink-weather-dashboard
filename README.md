@@ -29,6 +29,19 @@ fetches it on a schedule (kindle-dash style). Landscape layout:
    drop-in example; replace `YOUR_USER`.
 7. Cron the render, e.g. `*/10 * * * * cd ~/python_codes && python3 make_status_minimal.py`
 
+## Kindle side
+
+`kindle/` holds the scripts that run on the Kindle, modified from
+[kindle-dash](https://github.com/pascalw/kindle-dash) (MIT, see `kindle/LICENSE-kindle-dash`):
+suspend between scheduled refreshes, front light off, Wi-Fi off between fetches, power-key
+watch, and the battery level sent to the Pi with each fetch.
+
+1. Install kindle-dash on a jailbroken Kindle as its README describes; its release also
+   provides the `next-wakeup` and `xh` binaries, which are not included here.
+2. Copy these scripts over its `dashboard/` folder.
+3. In `local/env.sh` and `local/fetch-dashboard.sh`, replace `YOUR_PI_IP` with your Pi's address.
+   The refresh schedule is `REFRESH_SCHEDULE` in `local/env.sh`.
+
 ## Indoor sensor (TMP117)
 
 V+ to pin 1 (3.3 V), SDA to pin 3, SCL to pin 5, GND to pin 9; address 0x48.
