@@ -11,7 +11,10 @@ fetches it on a schedule (kindle-dash style). Landscape layout:
 - **Air quality**: India's official CPCB feed (data.gov.in), then WAQI, then the Open-Meteo model
 - **Wind, pressure trend, moon phase**
 - **Indoor temperature** from a TI TMP117 on the Pi's I2C header (optional)
-- **A rotating quote**, and the Kindle's battery level in the footer
+- **Popular quotes from classic books**, a new one every 15 minutes: 167 quotes from 91 books
+  by Shakespeare, Austen, Dickens, Tolstoy, Wilde, Marcus Aurelius, Steinbeck and more
+  (`classic_quotes.json`), never the same author twice in a row
+- **Kindle battery level** in the footer
 
 ## Setup
 
